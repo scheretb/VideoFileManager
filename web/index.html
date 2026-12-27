@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Video File Manager</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="shelf" aria-label="Channels">
+  <h1>Video File Manager</h1>
+  <ul id="channels"></ul>
+  <footer>
+    <p id="next"></p>
+    <button type="button" id="open-settings">Cleanup settings</button>
+    <button type="button" id="open-history">Deleted files</button>
+  </footer>
+</nav>
+
+<main>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <p id="empty" class="empty" hidden></p>
+  <div id="detail" hidden>
+    <button type="button" id="back">All channels</button>
+    <h2 id="name"></h2>
+    <form id="rule">
+      <label class="check"><input type="checkbox" id="delete"> Delete old episodes</label>
+      <label class="keep">Keep episodes for
+        <select id="keep">
+          <option value="week">1 week</option>
+          <option value="month">1 month</option>
+          <option value="6months">6 months</option>
+          <option value="year">1 year</option>
+        </select>
+      </label>
+      <button type="submit" class="primary" id="save">Save changes</button>
+      <p id="effect" aria-live="polite"></p>
+    </form>
+    <div class="list-head"><h3 id="count"></h3><span>Never delete</span></div>
+    <ul id="episodes"></ul>
+  </div>
+</main>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <h2 id="settings-title">Cleanup settings</h2>
+    <label>Delete old episodes every day at <input type="time" id="time" required></label>
+    <fieldset>
+      <legend>Count an episode's age from</legend>
+      <label class="choice"><input type="radio" name="basis" value="arrived">
+        <span>The day it arrived in the folder<small>Best for most downloads. Moving or renaming a file before this app first sees it counts as arriving.</small></span></label>
+      <label class="choice"><input type="radio" name="basis" value="modified">
+        <span>The file's modified date<small>Some downloaders set this to the day the video was published, which can delete episodes sooner than you expect.</small></span></label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="run">Clean up now</button>
+      <span></span>
+      <button type="button" data-close>Cancel</button>
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="actions"><span></span>
+    <button type="button" data-close>Cancel</button>
+    <button type="button" class="danger" id="confirm-run"></button>
+  </div>
+</dialog>
+
+<dialog id="history" aria-labelledby="history-title">
+  <h2 id="history-title">Deleted files</h2>
+  <ul id="deletions"></ul>
+  <div class="actions"><span></span><button type="button" data-close>Close</button></div>
+</dialog>
+
+<p id="toast" role="status" popover="manual"></p>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>VideoFileManager</Name>
+  <Repository>ghcr.io/scheretb/videofilemanager:latest</Repository>
+  <Registry>https://github.com/scheretb/VideoFileManager/pkgs/container/videofilemanager</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://github.com/scheretb/VideoFileManager</Project>
+  <Overview>Deletes old episodes from per-channel video folders on a daily schedule, with a web page for choosing what to keep.</Overview>
+  <Category>MediaApp:Video Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/scheretb/VideoFileManager/main/web/icon.png</Icon>
+  <Config Name="Web page port" Target="8080" Default="8080" Mode="tcp" Description="Port for the web page" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Videos" Target="/videos" Default="" Mode="rw" Description="The folder that holds one subfolder per channel" Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/videofilemanager" Mode="rw" Description="Where settings are saved" Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/videofilemanager</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User that deletes the files" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group that deletes the files" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
